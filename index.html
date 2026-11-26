@@ -1,1 +1,181 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="大学受験生のための無料世界史学習サイト。年表、地域別解説、PDF教材、問題演習を掲載。">
+  <title>WORLD HISTORY LAB | 世界史を、武器に。</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f6f2e9;
+      color: #202b3d;
+      font-family: "Noto Sans JP", sans-serif;
+      line-height: 1.8;
+    }
+    header {
+      background: #101d36;
+      color: #f5e9ce;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo { font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+    nav a {
+      color: #f5e9ce;
+      text-decoration: none;
+      font-size: 12px;
+      margin-left: 12px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #101d36, #263c5b);
+      color: white;
+      padding: 75px 8%;
+      text-align: center;
+    }
+    .hero small { color: #d9c18b; letter-spacing: 3px; }
+    .hero h1 { font-size: clamp(30px, 7vw, 52px); line-height: 1.4; margin: 18px 0; }
+    .hero p { color: #e0e4ec; }
+    .gold { color: #e0c27c; }
+    .button {
+      display: inline-block;
+      background: #d9bd7b;
+      color: #101d36;
+      padding: 12px 28px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    main { max-width: 1050px; margin: auto; padding: 45px 6%; }
+    .section-title { text-align: center; margin-bottom: 30px; }
+    .section-title small { color: #9b7b3e; letter-spacing: 2px; }
+    .section-title h2 { margin: 5px 0; font-size: 27px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border: 1px solid #e7dfd0;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #202b3d;
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card .icon { font-size: 30px; }
+    .card h3 { margin: 8px 0; }
+    .card p { font-size: 13px; color: #687080; }
+    .notice {
+      background: #eae2d2;
+      border-left: 4px solid #b59656;
+      padding: 20px;
+      margin-top: 35px;
+    }
+    footer {
+      background: #101d36;
+      color: #e0e4ec;
+      text-align: center;
+      padding: 30px 15px;
+      font-size: 12px;
+    }
+    footer a { color: #e0c27c; margin: 0 8px; }
+    @media(max-width: 600px) {
+      header { justify-content: center; }
+      nav { text-align: center; }
+      nav a { margin: 0 6px; }
+      .hero { padding: 60px 6%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">WORLD HISTORY LAB</div>
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#study">STUDY</a>
+    <a href="#materials">PDF</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <small>WORLD HISTORY LEARNING PLATFORM</small>
+  <h1>世界史を、<span class="gold">武器に。</span></h1>
+  <p>大学受験世界史を、もっと深く、もっとわかりやすく。</p>
+  <p>基礎から難関大学対策まで。すべての受験生に学びを。</p>
+  <a href="#study" class="button">学習を始める →</a>
+</section>
+
+<main>
+  <section id="about">
+    <div class="section-title">
+      <small>ABOUT US</small>
+      <h2>WORLD HISTORY LABとは</h2>
+    </div>
+    <p style="text-align:center">
+      WORLD HISTORY LABは、大学受験生のための世界史学習サイトです。
+      時代・地域ごとの解説、無料教材、問題演習を通じて、
+      世界史の理解と得点力の向上を目指します。
+    </p>
+  </section>
+
+  <section id="study" style="margin-top:65px">
+    <div class="section-title">
+      <small>LEARNING CONTENTS</small>
+      <h2>学習コンテンツ</h2>
+    </div>
+    <div class="cards">
+      <a class="card" href="#materials">
+        <div class="icon">📜</div>
+        <h3>時代別世界史</h3>
+        <p>古代から現代まで、歴史の流れを整理。</p>
+      </a>
+      <a class="card" href="#materials">
+        <div class="icon">🌍</div>
+        <h3>地域別世界史</h3>
+        <p>ヨーロッパ・アジアなど地域ごとに学習。</p>
+      </a>
+      <a class="card" href="#materials">
+        <div class="icon">📚</div>
+        <h3>無料PDF教材</h3>
+        <p>年表・人物・条約などの資料を提供。</p>
+      </a>
+      <a class="card" href="#materials">
+        <div class="icon">✍️</div>
+        <h3>問題演習</h3>
+        <p>基礎から難関大学レベルまで挑戦。</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="materials" style="margin-top:65px">
+    <div class="section-title">
+      <small>FREE MATERIALS</small>
+      <h2>無料教材</h2>
+    </div>
+    <div class="notice">
+      <strong>COMING SOON</strong>
+      <p>現在、オリジナル世界史教材を制作中です。</p>
+      <p>第一弾は「世界史全時代・重要年表」を予定しています。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>WORLD HISTORY LAB</strong></p>
+  <p>世界史を、武器に。</p>
+  <p>© 2026 WORLD HISTORY LAB</p>
+</footer>
+
+</body>
+</html>
+
