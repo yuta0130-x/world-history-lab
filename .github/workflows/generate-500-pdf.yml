@@ -1,0 +1,40 @@
+name: Generate 500-question PDF
+on:
+  push:
+    paths:
+      - 'questions-001-500-print.html'
+      - '.github/workflows/generate-500-pdf.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Render PDF
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          import { pathToFileURL } from 'node:url';
+          const browser = await chromium.launch({headless:true});
+          const page = await browser.newPage({viewport:{width:1200,height:900}});
+          await page.goto(pathToFileURL(process.cwd() + '/questions-001-500-print.html').href, {waitUntil:'networkidle'});
+          await page.pdf({path:'WHL_世界史正誤問題_全500問.pdf',format:'A4',printBackground:true,preferCSSPageSize:true});
+          await browser.close();
+          NODE
+      - name: Commit PDF to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add WHL_世界史正誤問題_全500問.pdf
+          git commit -m "Publish complete 500-question PDF" || echo "No PDF changes"
+          git push
